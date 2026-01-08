@@ -1,0 +1,36 @@
+from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
+from telegram.ext import ApplicationBuilder, CommandHandler, ContextTypes
+
+# 配置信息
+TOKEN = "8374385987:AAGnJEKGHV2oHPRNtgDkPEElHlafe111LsE"
+REGIST_URL = "app-web.millerpay-app.com"
+LOGIN_URL = "app-web.millerpay-app.com"
+
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    """响应 /start 命令，发送带有两个英文按钮的消息"""
+    
+    # 定义英文按钮
+    keyboard = [
+        [
+            InlineKeyboardButton("Register", url=REGIST_URL),
+            InlineKeyboardButton("Login", url=LOGIN_URL),
+        ]
+    ]
+    
+    reply_markup = InlineKeyboardMarkup(keyboard)
+    
+    # 发送消息
+    await update.message.reply_text(
+        "Welcome to MillerPay! Please choose an option:", 
+        reply_markup=reply_markup
+    )
+
+if __name__ == "__main__":
+    # 初始化应用
+    application = ApplicationBuilder().token(TOKEN).build()
+    
+    # 注册 /start 命令
+    application.add_handler(CommandHandler('start', start))
+    
+    print("Bot is running... Press Ctrl+C to stop.")
+    application.run_polling()
